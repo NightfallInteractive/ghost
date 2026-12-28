@@ -1,0 +1,31 @@
+name: Bug report
+description: Something's broken
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Security problem? Don't post it here. Report it privately from the Security tab."
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: And what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Version or commit
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Operating system
+  - type: textarea
+    attributes:
+      label: Logs
+      description: Remove keys, IP addresses and anything personal first.
+      render: text

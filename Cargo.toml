@@ -1,0 +1,17 @@
+[workspace]
+resolver = "3"
+members = ["apps/ghost-core"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.85"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unexpected_cfgs = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+overflow-checks = true
