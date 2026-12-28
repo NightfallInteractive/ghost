@@ -16,6 +16,5 @@
 *.pcapng
 .ghost/
 .runtime/
-AGENTS.md
 .agents/
 brand/
