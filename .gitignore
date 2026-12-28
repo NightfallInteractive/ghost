@@ -3,6 +3,7 @@
 .env.*
 !.env.example
 *.key
+identity.dpapi
 *.pem
 *.p12
 *.pfx

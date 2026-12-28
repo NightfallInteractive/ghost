@@ -41,6 +41,17 @@ impl Identity {
         }
     }
 
+    #[cfg(any(windows, target_os = "linux"))]
+    pub(crate) fn check_key_pair(&self) -> Result<()> {
+        rustls::sign::CertifiedKey::from_der(
+            vec![self.certificate.clone()],
+            self.key.clone_key(),
+            &provider(),
+        )?
+        .keys_match()?;
+        Ok(())
+    }
+
     pub fn certificate_der(&self) -> &[u8] {
         self.certificate.as_ref()
     }
