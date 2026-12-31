@@ -5,6 +5,7 @@ members = [
     "crates/ghost-core",
     "crates/ghost-identity",
     "crates/ghost-network",
+    "crates/ghost-sdk",
     "crates/ghost-storage",
 ]
 
