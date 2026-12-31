@@ -523,6 +523,7 @@ name = "ghost-identity"
 version = "0.1.0"
 dependencies = [
  "ghost-storage",
+ "keyring",
  "ring",
  "tempfile",
  "zeroize",
