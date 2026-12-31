@@ -1,5 +1,7 @@
 # Ghost
 
+![Ghost logo](brand-pack/ghost-lockup-light-bg.png)
+
 Ghost is an open-source set of decentralized privacy apps, written in Rust. The
 apps are distributed separately and share a common foundation called Ghost Core.
 
