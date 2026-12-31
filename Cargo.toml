@@ -1,10 +1,23 @@
 [workspace]
 resolver = "3"
-members = ["apps/ghost-core"]
+members = [
+    "apps/ghost-core",
+    "crates/ghost-core",
+    "crates/ghost-network",
+    "crates/ghost-storage",
+]
 
 [workspace.package]
+version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
+publish = false
+
+[workspace.dependencies]
+ghost-core = { path = "crates/ghost-core" }
+ghost-network = { path = "crates/ghost-network" }
+ghost-storage = { path = "crates/ghost-storage" }
+tokio = "1"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

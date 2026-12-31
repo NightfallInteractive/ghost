@@ -505,13 +505,36 @@ dependencies = [
 name = "ghost-core"
 version = "0.1.0"
 dependencies = [
- "keyring",
+ "ghost-network",
+ "ghost-storage",
+]
+
+[[package]]
+name = "ghost-core-cli"
+version = "0.1.0"
+dependencies = [
+ "ghost-core",
+ "tokio",
+]
+
+[[package]]
+name = "ghost-network"
+version = "0.1.0"
+dependencies = [
  "rcgen",
- "ring",
  "rustls",
- "tempfile",
  "tokio",
  "tokio-rustls",
+]
+
+[[package]]
+name = "ghost-storage"
+version = "0.1.0"
+dependencies = [
+ "ghost-network",
+ "keyring",
+ "ring",
+ "tempfile",
  "windows-dpapi",
 ]
 

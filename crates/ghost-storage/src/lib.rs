@@ -1,6 +1,8 @@
+#![cfg(any(windows, target_os = "linux"))]
+
 use std::{fs, io::Write, path::Path};
 
-use crate::{Identity, Result};
+use ghost_network::{Identity, Result};
 
 #[cfg(windows)]
 #[path = "windows.rs"]

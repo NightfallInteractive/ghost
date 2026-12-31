@@ -2,7 +2,7 @@ use std::{fs, io::Write, path::Path};
 
 use windows_dpapi::{Scope, decrypt_data, encrypt_data};
 
-use crate::{Identity, Result};
+use ghost_network::{Identity, Result};
 
 const PROTECTED_KEY: &str = "identity.dpapi";
 

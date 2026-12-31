@@ -41,8 +41,10 @@ impl Identity {
         }
     }
 
+    /// Validate that the private key matches the certificate before using protected storage.
     #[cfg(any(windows, target_os = "linux"))]
-    pub(crate) fn check_key_pair(&self) -> Result<()> {
+    #[doc(hidden)]
+    pub fn check_key_pair(&self) -> Result<()> {
         rustls::sign::CertifiedKey::from_der(
             vec![self.certificate.clone()],
             self.key.clone_key(),
