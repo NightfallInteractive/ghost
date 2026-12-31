@@ -25,6 +25,23 @@ cargo build
 cargo run -p ghost-core-cli
 ```
 
+## Create a local Ghost profile
+
+Run the CLI with no arguments or use `status` to see whether onboarding is
+needed. Run `identity create` once to initialize the local profile and device.
+
+```sh
+cargo run -p ghost-core-cli -- identity create --name "Wyatt"
+cargo run -p ghost-core-cli -- identity show
+cargo run -p ghost-core-cli -- device show
+cargo run -p ghost-core-cli -- status
+```
+
+The profile directory is `%LOCALAPPDATA%\ghost-core` on Windows and
+`$XDG_DATA_HOME/ghost-core` on Linux. If `XDG_DATA_HOME` is unset, Linux uses
+`~/.local/share/ghost-core`. Creating or loading a profile on Linux requires
+an available Secret Service provider.
+
 ## Try the peer-to-peer demo
 
 From the repository root, create two identities in new directories:

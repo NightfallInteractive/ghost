@@ -41,7 +41,6 @@ impl Identity {
         }
     }
 
-    /// Validate that the private key matches the certificate before using protected storage.
     #[cfg(any(windows, target_os = "linux"))]
     #[doc(hidden)]
     pub fn check_key_pair(&self) -> Result<()> {
@@ -119,7 +118,6 @@ impl Listener {
         self.tcp.local_addr()
     }
 
-    /// The handshake deadline starts after TCP accept.
     pub async fn accept(&self) -> Result<Session> {
         let (tcp, _) = self.tcp.accept().await?;
         let stream = timeout(DEADLINE, self.acceptor.accept(tcp)).await??;
@@ -160,7 +158,6 @@ impl Session {
         Ok(Self(stream))
     }
 
-    /// An I/O error or cancellation closes the session.
     pub async fn send(mut self, message: &str) -> Result<Self> {
         if message.len() > MAX_MESSAGE_BYTES {
             return Err(io::Error::new(io::ErrorKind::InvalidInput, "message too large").into());
@@ -174,7 +171,6 @@ impl Session {
         Ok(self)
     }
 
-    /// An I/O error or cancellation closes the session.
     pub async fn receive(mut self) -> Result<(Self, String)> {
         let bytes = timeout(DEADLINE, async {
             let length = self.0.read_u32().await? as usize;

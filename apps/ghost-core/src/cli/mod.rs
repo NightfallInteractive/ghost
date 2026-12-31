@@ -6,7 +6,13 @@ use std::{
 
 use ghost_core::{Listener, MAX_MESSAGE_BYTES, Result, connect, storage};
 
+mod profile;
+
 const USAGE: &str = "Usage:
+  ghost-core identity create --name <display-name>
+  ghost-core identity show
+  ghost-core device show
+  ghost-core status
   ghost-core init <identity-dir>
   ghost-core listen <identity-dir> <peer-cert.der> <bind-ip:port>
   ghost-core send <identity-dir> <peer-cert.der> <peer-ip:port>";
@@ -14,8 +20,16 @@ const USAGE: &str = "Usage:
 pub(crate) async fn run() -> Result<()> {
     let args: Vec<_> = env::args_os().skip(1).collect();
     match args.as_slice() {
-        [] => println!("{USAGE}"),
+        [] => profile::status()?,
         [flag] if flag == "--help" || flag == "-h" => println!("{USAGE}"),
+        [command] if command == "status" => profile::status()?,
+        [command, action] if command == "identity" && action == "show" => profile::show_identity()?,
+        [command, action] if command == "device" && action == "show" => profile::show_device()?,
+        [command, action, flag, name]
+            if command == "identity" && action == "create" && flag == "--name" =>
+        {
+            profile::create(name.to_str().ok_or("display name must be UTF-8")?)?;
+        }
         [command, directory] if command == "init" => {
             storage::init(Path::new(directory))?;
             print_certificate(Path::new(directory));

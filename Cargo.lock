@@ -505,6 +505,7 @@ dependencies = [
 name = "ghost-core"
 version = "0.1.0"
 dependencies = [
+ "ghost-identity",
  "ghost-network",
  "ghost-storage",
 ]
@@ -515,6 +516,16 @@ version = "0.1.0"
 dependencies = [
  "ghost-core",
  "tokio",
+]
+
+[[package]]
+name = "ghost-identity"
+version = "0.1.0"
+dependencies = [
+ "ghost-storage",
+ "ring",
+ "tempfile",
+ "zeroize",
 ]
 
 [[package]]
@@ -536,6 +547,7 @@ dependencies = [
  "ring",
  "tempfile",
  "windows-dpapi",
+ "zeroize",
 ]
 
 [[package]]

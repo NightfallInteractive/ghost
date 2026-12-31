@@ -4,6 +4,8 @@ use std::{fs, io::Write, path::Path};
 
 use ghost_network::{Identity, Result};
 
+pub mod profile;
+
 #[cfg(windows)]
 #[path = "windows.rs"]
 mod platform;
@@ -14,12 +16,10 @@ mod platform;
 
 const CERTIFICATE: &str = "cert.der";
 
-/// Create an identity in a new directory and protect its key using the OS store.
 pub fn init(directory: &Path) -> Result<()> {
     save(directory, &Identity::generate()?)
 }
 
-/// Load an identity from protected storage.
 pub fn load(directory: &Path) -> Result<Identity> {
     let certificate = fs::read(directory.join(CERTIFICATE))?;
     let key = platform::load(directory, &certificate)?;

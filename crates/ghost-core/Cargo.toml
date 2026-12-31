@@ -12,4 +12,5 @@ workspace = true
 ghost-network.workspace = true
 
 [target.'cfg(any(windows, target_os = "linux"))'.dependencies]
+ghost-identity.workspace = true
 ghost-storage.workspace = true

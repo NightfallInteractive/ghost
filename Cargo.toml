@@ -3,6 +3,7 @@ resolver = "3"
 members = [
     "apps/ghost-core",
     "crates/ghost-core",
+    "crates/ghost-identity",
     "crates/ghost-network",
     "crates/ghost-storage",
 ]
@@ -15,6 +16,7 @@ publish = false
 
 [workspace.dependencies]
 ghost-core = { path = "crates/ghost-core" }
+ghost-identity = { path = "crates/ghost-identity" }
 ghost-network = { path = "crates/ghost-network" }
 ghost-storage = { path = "crates/ghost-storage" }
 tokio = "1"
